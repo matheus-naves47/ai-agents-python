@@ -1,3 +1,13 @@
+# Programmatic Prompting for Agents III
+# Sending Prompts Programmatically & Managing Memory 3
+
+
+# Nessa iteração da atividade, a ideia é explorar mensagens de sistema.
+# As mensagens de sistema são importantes para os agentes, pois estabelecem
+# regras para a interação e dizem ao modelo como se comportar.
+# Aqui, utiliza-se json para fornecer especificações para o agente.
+
+
 # --------------------------------
 # 0. Carregar pacotes
 # --------------------------------
@@ -7,6 +17,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from litellm import completion
 from typing import List, Dict
+import json
 
 # --------------------------------
 # 1. Setup e verificação da chave de API
@@ -21,9 +32,22 @@ if api_key is None:
 print("Chave GEMINI_API_KEY carregada com sucesso!")
 
 
+# -------------------------------------------------
+# 2. Code spec
+# Define as especificações para o agente
+# -------------------------------------------------
+
+code_spec = {
+    'name': 'swap_keys_values',
+    'description': 'Troca as chaves com os valores de um dicionário.',
+    'params': {
+        'd': 'Um dicionário com valores únicos'
+    },
+}
+
 
 # --------------------------------
-# 2. Função do LLM
+# 3. Função do LLM
 # Abordagem usando dicionário
 # --------------------------------
 
@@ -46,8 +70,8 @@ def generate_response(messages: List[Dict]) -> str:
 # Definir o prompt como um dicionário.
 
 messages = [
-    {"role": "system", "content": "Você é um engenheiro de software experiente que prefere programação funcional."},
-    {"role": "user", "content": "Escreva uma função para trocar as chaves com os valores em um dicionário."}
+    {"role": "system", "content": "Você é um engenheiro de software experiente que escreve código funcional e limpo. Você sempre documenta suas funções."},
+    {"role": "user", "content": f"Por favor, implemente: {json.dumps(code_spec)}"}
 ]
 
 
